@@ -2,6 +2,7 @@ from lab1.run import run_lab_1
 from lab2.run import run_lab_2
 from lab3.run import run_lab_3
 from lab4.run import run_lab_4
+import lab5.lab5template as l5
 
 from pathlib import Path
 from skimage import io, transform, util, color
@@ -163,3 +164,10 @@ if __name__ == "__main__":
         ],
         columns=4,
     )
+
+    # Part 4 Image transfomration using DCT
+    dct_mat = l5.dctmtx(8)
+    print("DCT Matrix:\n", dct_mat)
+
+    f = np.arange(0, 256)
+    F_trans = np.floor(l5.blockproc(f - 128, dct_mat, [8, 8], l5.func))
